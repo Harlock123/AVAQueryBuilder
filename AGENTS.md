@@ -120,6 +120,13 @@ schema (PostgreSQL) and drops it at the end.
 - **No real model, keys, server or user settings in tests.** `SettingsIsolation` points
   `AgentSettings.FolderOverride` at a temporary folder before any test; chat tests answer from `FakeModelServer`
   and `FakeMessagesServer`; test windows get key stores and pipes of their own.
+- **The icon** is drawn in `AVAQueryBuilder/Assets/Icon/AppIcon.svg` (and `AppIcon-small.svg` for 16 to 24 px);
+  run `Assets/Icon/make-icons.sh` after changing either and commit the `.ico`, `.png` and `.icns` it writes. Every
+  window gets the icon from a style in `App.axaml`, so new windows need nothing (`AppIconTests.EveryWindow_WearsTheIcon`
+  checks each window type). On macOS the build puts the program in `AVAQueryBuilder.app`
+  (`packaging/macos/Info.plist`; if the csproj gets a `<Version>`, keep the plist's in step); on Linux,
+  `AVAQueryBuilder install-desktop` (`DesktopEntry.cs`, run by `Program` before any window) writes a desktop entry
+  whose `StartupWMClass` is the window's X11 class, `AVAQueryBuilder`.
 - **The custom controls come from NuGet.** `AVASdCanvas`, `LAWgrid` and `SyntaxColorizer` are the author's own
   packages, pinned in the `.csproj`. `SyntaxColorizer` 1.0.2 is built against Avalonia 11, so check all three before
   moving Avalonia past 11.3.x.

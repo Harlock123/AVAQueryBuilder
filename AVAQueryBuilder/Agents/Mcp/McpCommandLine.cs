@@ -19,6 +19,7 @@ public static class McpCommandLine
     public const string Usage = """
         AVAQueryBuilder --mcp [--attach] [--root FOLDER] [--rows]
                            [--http [ADDRESS:]PORT [--token TOKEN] [--cert FILE --key FILE]]
+        AVAQueryBuilder install-desktop | uninstall-desktop
 
           --mcp          Serve the Model Context Protocol on stdin and stdout for an AI agent, with no window.
           --attach       Drive the AVAQueryBuilder that's open on this desktop (with AI › Allow AI Agents on),
@@ -35,6 +36,10 @@ public static class McpCommandLine
                          more; else the AVAQUERYBUILDER_MCP_TOKEN environment variable; else a new one, printed.
           --cert FILE --key FILE
                          Serve HTTPS with this certificate and private key (PEM files).
+          install-desktop
+                         Linux: add AVAQueryBuilder, with its icon, to the app launcher (~/.local/share/applications).
+          uninstall-desktop
+                         Linux: take it out again.
         """;
 
     /// <summary>The network door's port unless another is given.</summary>

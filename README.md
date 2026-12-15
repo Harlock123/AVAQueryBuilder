@@ -7,8 +7,22 @@ It also has an **AI Chat** (F12) and an **MCP server**: ask for "the top 5 provi
 ## Download
 
 Builds for Windows, macOS and Linux (Intel/AMD and ARM) are on the
-[latest release](https://github.com/Harlock123/AVAQueryBuilder/releases/tag/latest). Unzip or untar and run
-`AVAQueryBuilder` (`AVAQueryBuilder.exe` on Windows); nothing else needs installing.
+[latest release](https://github.com/Harlock123/AVAQueryBuilder/releases/tag/latest). Nothing else needs
+installing; .NET is inside. Unzip or untar it, then:
+
+- **Windows:** run `AVAQueryBuilder.exe`.
+- **macOS:** open `AVAQueryBuilder.app` (drag it to Applications if you like). It isn't signed with a developer
+  certificate, so the first time right-click it and choose Open (or `xattr -dr com.apple.quarantine AVAQueryBuilder.app`).
+- **Linux:** run `./AVAQueryBuilder`. To put it in the app launcher (Omarchy's included) with its icon, run
+  `./AVAQueryBuilder install-desktop` once; again if you move it, and `./AVAQueryBuilder uninstall-desktop` takes it
+  out. It writes `~/.local/share/applications/avaquerybuilder.desktop` and the icon, and needs no root.
+
+**The icon** (AVAQueryBuilder's own): two overlapping circles, a join, above a results grid, on a dark panel. It is
+drawn in `AVAQueryBuilder/Assets/Icon/AppIcon.svg` (and `AppIcon-small.svg`, simpler, for 16 to 24 px);
+`make-icons.sh` beside them renders `AppIcon.ico` (the Windows .exe's `ApplicationIcon`, and every window's icon by
+`App.axaml`'s style), `AppIcon.png` (the Linux desktop entry's) and `AppIcon.icns` (the macOS app bundle's). The
+build puts the macOS program in `AVAQueryBuilder.app` with the icon and `packaging/macos/Info.plist`, on Linux like
+everything else: the SDK has already signed the program ad hoc, which is all Apple silicon asks.
 
 ## Overview
 
@@ -170,7 +184,8 @@ claude mcp add avaquerybuilder -- /path/to/AVAQueryBuilder --mcp --attach
 
 Without `--attach`, `AVAQueryBuilder --mcp` is a server with a query of its own and no window (add `--rows` to let
 its agents see rows). AI › Connect an Agent also opens a network door (MCP over HTTP, port 8771, with an access
-token) for agents on other computers. `AVAQueryBuilder --mcp --help` lists the options.
+token) for agents on other computers. `AVAQueryBuilder --mcp --help` lists the options. On macOS the program is
+inside the app: `/path/to/AVAQueryBuilder.app/Contents/MacOS/AVAQueryBuilder`.
 
 **The tools** (42): reading the query and its SQL (for any engine, to port it); connections; the catalogue
 (`list_tables`, `describe_table` with the joins its foreign keys suggest, `find_columns`); building (`build_query`
@@ -299,7 +314,9 @@ second writes the README's pictures.
 AVAQueryBuilder/
 ├── MainWindow.axaml/.cs                  — Main window, canvas events, save/load
 ├── App.axaml/.cs                         — Application entry point
-├── Program.cs                            — Host builder
+├── Program.cs                            — Host builder; runs install-desktop / uninstall-desktop and --mcp first
+├── DesktopEntry.cs                       — The Linux desktop entry (install-desktop, uninstall-desktop)
+├── Assets/Icon/                          — The icon: AppIcon.svg, AppIcon-small.svg, make-icons.sh and what it renders
 ├── AppState.cs                           — Global state (engine and connection string)
 ├── Database.cs                           — Connections, schema lists and query runs for each engine
 ├── Dialect.cs                            — What differs between the engines' SQL
@@ -334,6 +351,7 @@ AVAQueryBuilder/
 ├── ColumnItem.cs                         — Bindable column model with alias
 └── AVAQueryBuilder.csproj                — Project file
 tests/AVAQueryBuilder.Tests/              — Query tests on each engine, the Connect dialog headless, and the agent tests (Agents/)
+packaging/macos/Info.plist                — The macOS app bundle's description (the build makes AVAQueryBuilder.app)
 samples/                                  — clinic.sql and clinic.db, a made-up clinic to try queries on
 Screenshots/                              — Application screenshots
 ```

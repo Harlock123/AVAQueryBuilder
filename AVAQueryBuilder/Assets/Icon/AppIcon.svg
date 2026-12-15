@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- AVAQueryBuilder's icon: a join, two tables' circles with their overlap lit, above the grid of rows it
+       returns, on a dark panel. The source of AppIcon.ico, AppIcon.png and AppIcon.icns (with AppIcon-small.svg
+       for the smallest sizes): run make-icons.sh beside it after changing it. -->
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24283b"/>
+      <stop offset="1" stop-color="#16161e"/>
+    </linearGradient>
+    <clipPath id="left"><circle cx="100" cy="94" r="52"/></clipPath>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#panel)"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="51.5" fill="none" stroke="#ff9e64" stroke-opacity="0.55" stroke-width="5"/>
+  <!-- the join: what both tables share, lit -->
+  <circle cx="100" cy="94" r="52" fill="#7aa2f7" fill-opacity="0.22"/>
+  <circle cx="156" cy="94" r="52" fill="#7aa2f7" fill-opacity="0.22"/>
+  <circle cx="156" cy="94" r="52" fill="#ff9e64" clip-path="url(#left)"/>
+  <g fill="none" stroke="#c0caf5" stroke-width="8">
+    <circle cx="100" cy="94" r="52"/>
+    <circle cx="156" cy="94" r="52"/>
+  </g>
+  <!-- the rows it returns -->
+  <rect x="40" y="166" width="176" height="56" rx="8" fill="#c0caf5"/>
+  <path d="M48 166 H208 A8 8 0 0 1 216 174 V184 H40 V174 A8 8 0 0 1 48 166 Z" fill="#ff9e64"/>
+  <g stroke="#414868" stroke-width="4">
+    <path d="M98 166 V222 M158 166 V222"/>
+    <path d="M40 203 H216"/>
+  </g>
+</svg>

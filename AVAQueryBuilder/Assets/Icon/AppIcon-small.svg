@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <!-- AppIcon.svg for the smallest sizes (16 to 24): just the join, as big as it goes, in solid discs (rings
+       blur at 16 px): one table blue, the other pale, what they share lit. The grid of rows would only blur. -->
+  <defs>
+    <clipPath id="left"><circle cx="5.5" cy="8" r="4.5"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="16" height="16" rx="3.5" fill="#1a1b26"/>
+  <rect x="0.5" y="0.5" width="15" height="15" rx="3" fill="none" stroke="#ff9e64" stroke-opacity="0.6" stroke-width="1"/>
+  <circle cx="5.5" cy="8" r="4.5" fill="#7aa2f7"/>
+  <circle cx="10.5" cy="8" r="4.5" fill="#c0caf5"/>
+  <circle cx="10.5" cy="8" r="4.5" fill="#ff9e64" clip-path="url(#left)"/>
+</svg>
