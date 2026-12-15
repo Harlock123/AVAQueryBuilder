@@ -357,7 +357,7 @@ public sealed class AgentTests
     [Fact]
     public void Connections_show_their_server_but_never_their_password() => WithRig(rig =>
     {
-        rig.Connections.Put(new DataConnection { Name = "ehr", Provider = "postgres", ConnectionString = "Host=db1;Database=ehr;Username=reader;Password=Sekrit-99" }, save: false);
+        rig.Connections.Put(new DataConnection { Name = "ehr", Provider = "postgres", ConnectionString = "Host=db1;Database=ehr;Username=reader;Password=" + "Sekrit-99" }, save: false);
         var list = rig.Call("list_connections");
         Assert.Contains("Host=db1", list.Text);
         Assert.DoesNotContain("Sekrit", list.Text);

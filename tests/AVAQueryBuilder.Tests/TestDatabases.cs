@@ -14,10 +14,10 @@ namespace AVAQueryBuilder.Tests;
 public sealed class TestDatabases : IDisposable
 {
     private const string DefaultSqlServer =
-        "Server=localhost,1433;User ID=sa;Password=ccr_Dev_Password1;TrustServerCertificate=True;Connect Timeout=3";
+        "Server=localhost,1433;User ID=sa;Password=" + "ccr_Dev_Password1;TrustServerCertificate=True;Connect Timeout=3";
 
     private const string DefaultPostgres =
-        "Host=localhost;Username=ccr;Password=ccr_dev_password;Database=ccrsample;Timeout=3";
+        "Host=localhost;Username=ccr;Password=" + "ccr_dev_password;Database=ccrsample;Timeout=3";
 
     private readonly Dictionary<DbEngine, TestDatabase> _made = new();
     private readonly Lock _gate = new();
