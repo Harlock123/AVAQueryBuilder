@@ -123,8 +123,12 @@ schema (PostgreSQL) and drops it at the end.
 - **The icon** is drawn in `AVAQueryBuilder/Assets/Icon/AppIcon.svg` (and `AppIcon-small.svg` for 16 to 24 px);
   run `Assets/Icon/make-icons.sh` after changing either and commit the `.ico`, `.png` and `.icns` it writes. Every
   window gets the icon from a style in `App.axaml`, so new windows need nothing (`AppIconTests.EveryWindow_WearsTheIcon`
-  checks each window type). On macOS the build puts the program in `AVAQueryBuilder.app`
-  (`packaging/macos/Info.plist`; if the csproj gets a `<Version>`, keep the plist's in step); on Linux,
+  checks each window type). The macOS builds are made on a `macos-15` runner: `build.yml` puts the program in
+  `AVAQueryBuilder.app/Contents/MacOS` with `packaging/macos/Info.plist` (`__VERSION__` filled in from the csproj's
+  `<Version>`), seals the bundle with an ad hoc `codesign`, and starts the arm64 one with `--version`. CI checks every
+  Windows `.exe` embeds the icon (`tools/check_exe_icon.py`) and every program is one self-extracting file
+  (`tools/check_single_file.py`); keep both. `--version`/`-v` prints `AVAQueryBuilder <version>` with no window. On
+  Linux,
   `AVAQueryBuilder install-desktop` (`DesktopEntry.cs`, run by `Program` before any window) writes a desktop entry
   whose `StartupWMClass` is the window's X11 class, `AVAQueryBuilder`.
 - **The custom controls come from NuGet.** `AVASdCanvas`, `LAWgrid` and `SyntaxColorizer` are the author's own
@@ -137,3 +141,6 @@ schema (PostgreSQL) and drops it at the end.
 - Build each kind of query you touched against a scratch database and run it from the app.
 - Save a query, reload it, and check the canvas and SQL come back the same.
 - Update `README.md` (entity table, project structure, screenshots) to match.
+- Pushes to `main` publish builds to the rolling `latest` pre-release; a `v*` tag makes a proper release, its notes
+  starting with `packaging/release-install.md`. Each build job attaches its own file to the release (no Actions
+  artifacts: the account's artifact storage is full).

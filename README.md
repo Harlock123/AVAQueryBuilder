@@ -11,8 +11,10 @@ Builds for Windows, macOS and Linux (Intel/AMD and ARM) are on the
 installing; .NET is inside. Unzip or untar it, then:
 
 - **Windows:** run `AVAQueryBuilder.exe`.
-- **macOS:** open `AVAQueryBuilder.app` (drag it to Applications if you like). It isn't signed with a developer
-  certificate, so the first time right-click it and choose Open (or `xattr -dr com.apple.quarantine AVAQueryBuilder.app`).
+- **macOS:** open `AVAQueryBuilder.app` (drag it to Applications if you like). It isn't signed with an Apple developer
+  ID, so the first time macOS won't open it: choose **Done**, then in **System Settings › Privacy & Security** scroll
+  down to the note about AVAQueryBuilder and click **Open Anyway**. If macOS says instead that the app "is damaged", it
+  isn't: run `xattr -dr com.apple.quarantine AVAQueryBuilder.app` once in Terminal, in the folder it is in.
 - **Linux:** run `./AVAQueryBuilder`. To put it in the app launcher (Omarchy's included) with its icon, run
   `./AVAQueryBuilder install-desktop` once; again if you move it, and `./AVAQueryBuilder uninstall-desktop` takes it
   out. It writes `~/.local/share/applications/avaquerybuilder.desktop` and the icon, and needs no root.
@@ -21,8 +23,10 @@ installing; .NET is inside. Unzip or untar it, then:
 drawn in `AVAQueryBuilder/Assets/Icon/AppIcon.svg` (and `AppIcon-small.svg`, simpler, for 16 to 24 px);
 `make-icons.sh` beside them renders `AppIcon.ico` (the Windows .exe's `ApplicationIcon`, and every window's icon by
 `App.axaml`'s style), `AppIcon.png` (the Linux desktop entry's) and `AppIcon.icns` (the macOS app bundle's). The
-build puts the macOS program in `AVAQueryBuilder.app` with the icon and `packaging/macos/Info.plist`, on Linux like
-everything else: the SDK has already signed the program ad hoc, which is all Apple silicon asks.
+macOS builds are made on a Mac, which puts the program in `AVAQueryBuilder.app` with the icon and
+`packaging/macos/Info.plist` and seals the bundle with an ad hoc signature.
+
+`AVAQueryBuilder --version` (or `-v`) prints the name and version and opens no window.
 
 ## Overview
 
@@ -352,6 +356,8 @@ AVAQueryBuilder/
 └── AVAQueryBuilder.csproj                — Project file
 tests/AVAQueryBuilder.Tests/              — Query tests on each engine, the Connect dialog headless, and the agent tests (Agents/)
 packaging/macos/Info.plist                — The macOS app bundle's description (the build makes AVAQueryBuilder.app)
+packaging/release-install.md              — The start of every tagged release's notes (how to install)
+tools/                                    — CI checks: one self-extracting file, and the .exe's icon
 samples/                                  — clinic.sql and clinic.db, a made-up clinic to try queries on
 Screenshots/                              — Application screenshots
 ```

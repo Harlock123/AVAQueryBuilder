@@ -7,6 +7,8 @@
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- The one place the version is set: the .exe, the version flag and the macOS bundle (build.yml) take it from here. -->
+    <Version>1.2.0</Version>
     <!-- The .exe's icon on Windows (Explorer, shortcuts, the taskbar). Assets/Icon/make-icons.sh makes it. -->
     <ApplicationIcon>Assets\Icon\AppIcon.ico</ApplicationIcon>
   </PropertyGroup>
